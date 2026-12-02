@@ -1,0 +1,72 @@
+:root{--bg:#f5f1e6;--ink:#1a1a1a;--accent:#e8431c;--pink:#ff8fc0;--mute:#6f6a5e;color-scheme:light;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Work Sans",Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}
+em{font-style:italic}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.note{color:var(--mute);font-size:.9rem;margin:0 0 1rem}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem}
+.logo{font:400 1.8rem/1 "Instrument Serif",Georgia,serif;text-decoration:none;color:var(--accent)}
+.logo em{background:linear-gradient(transparent 62%,var(--pink) 62% 90%,transparent 90%);padding:0 .1em}
+.top nav{display:flex;gap:1.75rem}
+.top nav a{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding-bottom:3px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.top nav a:hover{background-size:100% 2px}
+
+/* hero */
+.hero{max-width:1100px;margin:0 auto;padding:5rem 1.5rem 4rem;text-align:center}
+.hero h1{font:400 clamp(2.6rem,8vw,5.4rem)/1.02 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.01em}
+.hero h1 em{color:var(--accent)}
+.sub{max-width:34rem;margin:1.5rem auto 0;color:var(--mute)}
+
+/* checkered strip: the one playful touch */
+.check{height:20px;background:conic-gradient(var(--accent) 25%,transparent 0 50%,var(--accent) 0 75%,transparent 0) 0 0/20px 20px;opacity:.9}
+
+/* work grid */
+.grid{max-width:1100px;margin:0 auto;padding:4rem 1.5rem;display:grid;gap:3.5rem 2.5rem;grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.card:nth-child(even){margin-top:4rem}}
+.card{text-decoration:none;display:block}
+.img{aspect-ratio:3/4;background:var(--tint,#e8e2d2);color:rgba(26,26,26,.35);display:grid;place-items:center;position:relative;overflow:hidden}
+.img svg{width:22%;height:auto}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.img span{position:absolute;bottom:.8rem;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.card .img{transition:transform .4s cubic-bezier(.3,1.2,.4,1),box-shadow .4s}
+.card:hover .img,.card:focus-visible .img{transform:translate(-6px,-6px);box-shadow:6px 6px 0 var(--accent)}
+.cap{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;padding-top:1rem}
+.cap .no{grid-row:span 2;font:italic 1.1rem/1.3 "Instrument Serif",Georgia,serif;color:var(--accent)}
+.cap b{font:400 1.7rem/1.1 "Instrument Serif",Georgia,serif}
+.cap i{font-style:normal;color:var(--mute);font-size:.82rem;letter-spacing:.04em}
+
+/* about / contact */
+section.pg{max-width:36rem;margin:0 auto;padding:4rem 1.5rem;text-align:center}
+h2{font:400 clamp(2rem,5vw,2.8rem)/1.1 "Instrument Serif",Georgia,serif;color:var(--accent);margin:0 0 1rem}
+.pg a.mail{font:400 clamp(1.7rem,5vw,2.6rem)/1.2 "Instrument Serif",Georgia,serif;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:.2em}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:1.25rem 1rem 2rem}
+
+/* campaign page */
+.camp{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 5rem;display:grid;gap:3rem}
+@media(min-width:800px){.camp{grid-template-columns:1.1fr 1fr;align-items:start;gap:4rem}}
+.box{position:relative}
+.slide{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:400 1.6rem/1 "Instrument Serif",Georgia,serif;padding:0 0 .2rem;cursor:pointer;transition:background .2s,color .2s}
+.arrow:hover{background:var(--accent);color:#fff}
+.prev{left:.8rem}.next{right:.8rem}
+.dots{display:flex;justify-content:center;gap:.2rem;margin-top:1.2rem}
+.dot{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.dot[aria-current="true"]::before{background:var(--accent);border-color:var(--accent)}
+.slabel{text-align:center;color:var(--mute);font-size:.85rem;margin:.2rem 0 0}
+.meta{font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .8rem}
+h1.title{font:400 clamp(2.4rem,6vw,3.6rem)/1.02 "Instrument Serif",Georgia,serif;margin:0 0 1.2rem}
+.info p{margin:0 0 1.5rem}
+dl{margin:0 0 2rem;font-size:.95rem}
+dt{font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-top:1rem}
+dd{margin:.1rem 0 0;color:var(--mute)}
+.pn{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:1rem}
+.pn a{text-decoration:none}
+.pn a:hover{color:var(--accent)}
+
+@media(prefers-reduced-motion:reduce){.card .img,.top nav a{transition:none}.slide{animation:none}}

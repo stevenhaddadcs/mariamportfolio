@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campaign – Mariam Chaparian</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+<a class="logo" href="index.html">Mariam <em>Chaparian</em></a>
+<nav><a href="index.html#work">← All work</a></nav>
+</header>
+
+<main class="camp">
+<div class="viewer" role="group" aria-roledescription="carousel" aria-label="Campaign images">
+<div class="box" id="box">
+<div class="img slide" id="slide" aria-live="polite"></div>
+<button class="arrow prev" id="prev" type="button" aria-label="Previous image">‹</button>
+<button class="arrow next" id="next" type="button" aria-label="Next image">›</button>
+</div>
+<div class="dots" id="dots"></div>
+<p class="slabel" id="cap"></p>
+</div>
+
+<div class="info">
+<p class="meta" id="meta"></p>
+<h1 class="title" id="title"></h1>
+<p id="text"></p>
+<dl><dt>Format</dt><dd id="fmt"></dd><dt>My role</dt><dd id="role"></dd><dt>Team</dt><dd id="team"></dd></dl>
+<div class="pn"><a id="prevc" href="#">← Previous</a><a id="nextc" href="#">Next →</a></div>
+</div>
+</main>
+
+<div class="check" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="campaign.js"></script>
+</body>
+</html>
